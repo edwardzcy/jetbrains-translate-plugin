@@ -1,0 +1,33 @@
+<idea-plugin>
+    <id>com.github.intellitranslate</id>
+    <name>Intelligent Translation</name>
+    <vendor>intellitranslate</vendor>
+    <version>1.0.0</version>
+    <description>
+        Select text in the editor and translate via Youdao OpenAPI.
+        Results shown in a JCEF popup.
+    </description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService
+            serviceImplementation="com.github.intellitranslate.settings.TranslateSettings"/>
+        <applicationConfigurable
+            parentId="tools"
+            instance="com.github.intellitranslate.settings.TranslateSettingsConfigurable"
+            id="com.github.intellitranslate.settings.TranslateSettingsConfigurable"
+            displayName="Intelligent Translation"/>
+    </extensions>
+
+    <actions>
+        <action
+            id="com.github.intellitranslate.action.TranslateAction"
+            class="com.github.intellitranslate.action.TranslateAction"
+            text="Translate Selection"
+            description="Translate selected text using Youdao API">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl shift T"/>
+        </action>
+    </actions>
+</idea-plugin>
